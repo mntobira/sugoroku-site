@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>解約・返金・振替規定｜総合型選抜専門塾 すごろく</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" href="../static/sugoroku-logo-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../static/styles.css" rel="stylesheet" />
+</head>
+<body>
+  
+  <header id="site-header" class="white-accent-header">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[66px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+      <a href="../index.html" class="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 py-1 group" aria-label="総合型選抜専門塾 すごろく トップページへ">
+        <img
+          src="../static/sugoroku-logo-transparent.png"
+          alt="総合型選抜専門塾 すごろく ロゴ"
+          width="36"
+          height="36"
+          decoding="async"
+          class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 transition-transform duration-300 group-hover:rotate-6"
+        />
+        <div class="flex flex-col justify-center">
+          <span class="text-[9.5px] sm:text-[10.5px] leading-snug font-bold tracking-wider text-[#C81E28]">― ココロが動く、すごろくを ―</span>
+          <span class="font-mincho text-[15.5px] sm:text-[19px] leading-snug font-bold tracking-tight text-[#121316]">総合型選抜専門塾 すごろく</span>
+        </div>
+      </a>
+
+      <nav aria-label="メインナビゲーション" class="hidden lg:flex items-center gap-7 whitespace-nowrap">
+        <a href="../index.html#features-section"  class="header-nav-link ">特徴</a>
+        <a href="../index.html#pricing-section"  class="header-nav-link ">コース・料金</a>
+        <a href="../guide.html" class="header-nav-link ">指導の流れ・要項照合</a>
+        <a href="../index.html#faq-section"  class="header-nav-link ">よくある質問</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../index.html#form-section" data-track-cta="header_primary" class="hidden sm:inline-flex btn-solid-primary !min-h-[42px] !py-2.5 !px-5 !text-sm">
+          <span>無料相談を予約する（約1分）</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="メニューを開く"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#121316] bg-white text-[#121316]"
+        >
+          <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="header-crimson-progress" class="header-crimson-progress" aria-hidden="true"></div>
+
+    <nav id="mobile-nav-drawer" aria-label="モバイルメニュー" class="hidden lg:hidden border-t border-[#DDD9CE] bg-white text-[#121316] px-4 py-4 space-y-1 shadow-lg">
+      <a href="../index.html" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">トップページ</a>
+      <a href="../index.html#features-section" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">3つの特徴</a>
+      <a href="../index.html#pricing-section" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">コース・料金一覧（各詳細ページへ）</a>
+      <a href="../guide.html" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">指導の流れ・募集要項照合・専用サイト</a>
+      <a href="../index.html#faq-section" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">よくある質問</a>
+      <div class="pt-2">
+        <a href="../index.html#form-section" data-track-cta="mobile_drawer" class="mobile-nav-link btn-solid-primary w-full">
+          <span>無料相談を予約する（約1分）</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <nav aria-label="パンくずリスト" class="text-caption mb-5">
+      <a href="../index.html" class="underline hover:text-[#121316]">トップページ</a>
+      <span class="mx-2">/</span>
+      <span>解約・返金・振替規定</span>
+    </nav>
+
+    <h1 class="jp-heading text-2xl sm:text-3xl mb-2">解約・返金・振替規定</h1>
+    <p class="text-[#2D2F36] mb-6">退塾手続き・一括講座の返金精算・欠席振替に関する規定です。</p>
+
+    <div class="p-4 rounded bg-[#FFFBEB] border border-[#D97706] text-sm text-[#78350F] mb-8">
+      <strong>【法務・専門家確認のご案内】</strong> 本ページは開業準備用の法定表示ひな形です。公開・契約締結前に弁護士・行政書士・消費生活センター等による確認および未確定項目の正式記入を行ってください。
+    </div>
+
+    <div class="essential-card p-6 sm:p-10 space-y-6">
+      
+      <section class="space-y-2"><h2 class="font-bold text-lg">1. クーリング・オフと中途解約返金</h2><p>特定継続的役務提供に該当する契約は書面受領日から8日間の無条件解約（全額返金）が可能です。期間経過後の中途解約時は、受講済みコマ数相当額および法定上限内の解約手数料を控除した残額を返金いたします。<span class="pending-note">【要確定: 精算単価基準】</span></p></section>
+      <section class="space-y-2"><h2 class="font-bold text-lg">2. 月謝コースの退塾期限</h2><p><span class="pending-note">【要確定: 退塾希望月の前月○日まで】</span>のお申し出により翌月以降の請求を停止いたします。</p></section>
+      <section class="space-y-2"><h2 class="font-bold text-lg">3. 欠席時の振替授業</h2><p><span class="pending-note">【要確定: 授業開始○時間前まで】</span>にご連絡いただいた欠席は別日程へ振替いたします。</p></section>
+      
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-5 text-sm font-bold">
+      <a href="../legal/operator.html" class="underline hover:text-[#C81E28]">運営者情報</a>
+      <a href="../legal/tokushoho.html" class="underline hover:text-[#C81E28]">特定商取引法に基づく表記</a>
+      <a href="../legal/privacy.html" class="underline hover:text-[#C81E28]">プライバシーポリシー</a>
+      <a href="../legal/terms.html" class="underline hover:text-[#C81E28]">利用規約</a>
+      <a href="../legal/refund.html" class="underline hover:text-[#C81E28]">解約・返金・振替規定</a>
+    </div>
+
+    <div class="mt-8">
+      <a href="../index.html" class="btn-solid-secondary">← トップページへ戻る</a>
+    </div>
+  </main>
+
+  
+  <footer class="noir-impact-footer pt-16 sm:pt-20 pb-28 md:pb-16">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="pb-12 mb-12 border-b border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="min-w-0">
+          <div class="inline-block mb-3">
+            <p class="font-mincho text-lg sm:text-xl font-bold text-[#FF424E] tracking-[0.16em]">
+              ― ココロが動く、すごろくを ―
+            </p>
+            <svg viewBox="0 0 260 16" class="w-56 h-4 -mt-0.5" aria-hidden="true">
+              <path d="M 4 11 C 58 16, 112 4, 172 10 C 206 13, 232 11, 248 7" fill="none" stroke="#FF424E" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="font-mincho text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-tight">
+            総合型選抜専門塾 すごろく
+          </div>
+          <p class="text-sm sm:text-[15px] text-white/75 mt-3 max-w-xl">
+            人と人との「縁」を大切にし、大学合格を通過点として卒業後も一生涯つながり合えるオンライン個別指導塾。
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a href="../index.html#form-section" data-track-cta="footer_impact_cta" class="btn-solid-primary !py-4 !px-8 !text-base">
+            <span>無料相談を予約する（約1分）</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div class="md:col-span-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-white p-1.5 shrink-0">
+              <img src="../static/sugoroku-logo-transparent.png" alt="総合型選抜専門塾 すごろく" width="34" height="34" loading="lazy" decoding="async" class="w-full h-full object-contain" />
+            </div>
+            <div class="text-sm text-white/85 min-w-0">
+              <div class="font-bold text-white">運営概要</div>
+              <div>代表者：小松 大峰 ｜ 拠点：滋賀県草津市</div>
+            </div>
+          </div>
+          <p class="text-[13px] text-white/75 leading-relaxed">
+            受付・開講時間：9:00〜22:00（全国オンライン対応）<br />
+            推奨端末：パソコン（PC）または iPad<br />
+            公式Instagram：<a href="https://www.instagram.com/sugoroku_07/" target="_blank" rel="noopener noreferrer" class="underline text-white hover:text-[#FF424E]">@sugoroku_07</a>
+          </p>
+        </div>
+
+        <div class="md:col-span-4 text-[14px]">
+          <div class="font-bold text-white mb-2.5">コース別 詳細・教材ルート</div>
+          <ul class="space-y-1.5 text-white/80 text-[13px]">
+            <li><a href="../courses/sogogata-12.html" class="underline hover:text-white">総合型選抜・学校推薦型対策（高1・高2）</a></li><li><a href="../courses/sogogata-3.html" class="underline hover:text-white">総合型選抜・学校推薦型対策（高3）</a></li><li><a href="../courses/eiken-2-intensive.html" class="underline hover:text-white">英検®2級 3ヶ月集中講座（全学年）</a></li><li><a href="../courses/ippan-12.html" class="underline hover:text-white">一般選抜・定期試験対策（高1・高2）</a></li><li><a href="../courses/ippan-3.html" class="underline hover:text-white">一般選抜・定期試験対策（高3・私大併願）</a></li>
+            <li class="pt-1"><a href="../guide.html" class="underline text-[#FF8A92] hover:text-white">指導の流れ・募集要項照合・学習サイト →</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 text-[14px] flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-bold text-white mb-2.5">運営者情報・規約・法定表示</div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-white/80 text-[13px]">
+              <li><a href="../legal/operator.html" class="underline hover:text-white">運営者情報</a></li>
+              <li><a href="../legal/tokushoho.html" class="underline hover:text-white">特定商取引法に基づく表記</a></li>
+              <li><a href="../legal/privacy.html" class="underline hover:text-white">プライバシーポリシー</a></li>
+              <li><a href="../legal/terms.html" class="underline hover:text-white">利用規約</a></li>
+              <li><a href="../legal/refund.html" class="underline hover:text-white">解約・返金・振替規定</a></li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="pt-6 space-y-2 text-[13px] text-white/65 leading-relaxed">
+        <p>
+          ※英検®およびS-CBTは、公益財団法人 日本英語検定協会の登録商標または商標です。本サイトの内容は同協会の承認や推奨を受けたものではなく、当塾と同協会とは提携関係にありません。また記載の各大学名は入試制度説明を目的としており、各大学との提携・公認関係を示すものではありません。
+        </p>
+        <p class="text-white/90 font-bold pt-1">© 総合型選抜専門塾 すごろく</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- スマホ下部固定CTAバー -->
+  <div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#090A0E]/96 border-t border-white/15 px-4 py-2.5 shadow-lg">
+    <a href="../index.html#form-section" data-track-cta="mobile_sticky_bottom" class="btn-solid-primary w-full !min-h-[44px] !py-2.5 !text-[15px]">
+      <span>無料相談を予約する（約1分）</span>
+      <span class="btn-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <script type="module" src="../static/app.js"></script>
+</body>
+</html>

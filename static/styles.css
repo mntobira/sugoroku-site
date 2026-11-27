@@ -1,0 +1,1098 @@
+/* ==========================================================================
+   総合型選抜専門塾 すごろく 公式LP
+   Awwwards / The Webby Awards / FWA High-Craft Design System
+   ― ココロが動く、すごろくを ―
+   ・微細和紙ファイバー質感 × スイス・エディトリアル組版 × 1pxヘアライン建築ディテール
+   ・白ベース＋下辺ブラックアクセント（2.5px）の端正なヘッダー ＆ 漆黒インパクトフッター
+   ・深紅の主役タイポグラフィ「ココロが動く、すごろくを。」＋ 入り抜きのある書道筆ストローク
+   ・常時ビューポート内を並走する先細りコメットグロウ赤軌道 × 超軽量・白磁クリアコート3Dサイコロ
+   ========================================================================== */
+
+:root {
+  --color-bg: #F7F6F1;
+  --color-bg-alt: #EEEBE3;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F0E8;
+
+  --color-noir: #090A0E;
+  --color-noir-soft: #14161D;
+  --color-noir-border: rgba(255, 255, 255, 0.13);
+
+  --color-ink: #121316;          /* Contrast 18.2:1 */
+  --color-ink-sub: #2D2F36;      /* Contrast 12.6:1 */
+  --color-ink-muted: #545761;    /* Contrast 6.9:1 (> 4.5:1 WCAG AA) */
+
+  --color-brand: #C81E28;        /* すごろくの深紅（朱漆） */
+  --color-brand-hover: #9E141D;
+  --color-brand-glow: #FF2938;
+  --color-brand-soft: #FDF2F3;
+
+  --color-border: #DDD9CE;
+  --color-border-strong: #B6B0A2;
+
+  --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+
+  --radius-card: 5px;
+  --radius-btn: 3px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 1px 2px rgba(18, 19, 22, 0.03), 0 8px 24px -6px rgba(18, 19, 22, 0.045);
+  --shadow-elevated: 0 4px 10px rgba(18, 19, 22, 0.04), 0 22px 44px -10px rgba(18, 19, 22, 0.11);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: rgba(200, 30, 40, 0.16);
+  color: var(--color-brand-hover);
+}
+
+/* デスクトップのスクロールバーまで世界観を統一 */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-alt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C2BCB0;
+    border: 2px solid var(--color-bg-alt);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  /* 軽量な静的SVGノイズを極薄（2.2%）で1枚だけ敷き、紙のような上質な手触りを演出 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "palt" 1;
+  font-size: 16px;
+  line-height: 1.84;
+  letter-spacing: 0.025em;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 15px;
+    line-height: 1.78;
+    padding-bottom: 80px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==========================================================================
+   1. 白ベース ＋ 下辺ブラックアクセントの建築的ヘッダー
+   ========================================================================== */
+.white-accent-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-ink);
+  border-bottom: 2.5px solid #121316;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.white-accent-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.99);
+  box-shadow: 0 8px 24px -8px rgba(18, 19, 22, 0.09);
+}
+
+/* 黒の下辺アクセントラインの上を1pxで滑る深紅のスクロールインジケータ */
+.header-crimson-progress {
+  position: absolute;
+  left: 0;
+  bottom: -2.5px;
+  height: 2.5px;
+  width: 0%;
+  background: var(--color-brand);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.header-nav-link {
+  position: relative;
+  padding: 6px 0;
+  color: var(--color-ink-sub);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  transition: color 0.2s ease;
+}
+
+.header-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.header-nav-link:hover,
+.header-nav-link.is-active {
+  color: var(--color-brand);
+}
+
+.header-nav-link:hover::after,
+.header-nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   2. 背景レイヤー：常時画面内に遷移が映る「コメットグロウ赤軌道」× 小ぶり白磁3Dサイコロ
+   ========================================================================== */
+.page-bg-sugoroku-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.page-bg-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 先端で輝く三層の発光ヘッド（白熱コア＋深紅リング＋呼吸パルス） */
+.crimson-head-orb {
+  fill: #FF2433;
+  stroke: #FFFFFF;
+  stroke-width: 2.2;
+}
+
+.crimson-head-core {
+  fill: #FFFFFF;
+}
+
+.crimson-head-pulse {
+  fill: rgba(235, 30, 44, 0.22);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseCrimsonOrb 2.1s ease-in-out infinite;
+}
+
+@keyframes pulseCrimsonOrb {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.76;
+  }
+  50% {
+    transform: scale(1.42);
+    opacity: 0.18;
+  }
+}
+
+/* 全画面固定 Three.js WebGL 立体サイコロ単体ビューポート */
+.webgl-dice-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#sugoroku-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ヒーロー右側のサイコロ操作ステージ */
+.hero-dice-stage {
+  position: relative;
+  min-height: 280px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.hero-dice-stage:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 1023px) {
+  .hero-dice-stage {
+    min-height: 156px;
+  }
+}
+
+/* ==========================================================================
+   3. タイポグラフィ ＆ 入り抜きのある書道筆ストローク演出
+   ========================================================================== */
+.font-mincho {
+  font-family: var(--font-serif);
+}
+
+.jp-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.jp-subhead {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.44;
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+}
+
+.ib {
+  display: inline-block;
+}
+
+.text-caption {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+/* エディトリアルな章番号インデックス＋キッカー */
+.section-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-index-num {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+  padding: 1px 7px;
+  border: 1px solid rgba(200, 30, 40, 0.32);
+  border-radius: 2px;
+  background: rgba(200, 30, 40, 0.04);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--color-ink);
+  margin-bottom: 10px;
+}
+
+.section-header-meta .section-kicker {
+  margin-bottom: 0;
+}
+
+.section-kicker::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--color-brand);
+  flex-shrink: 0;
+}
+
+/* ヒーロー主役コピー「ココロが動く、すごろくを。」の精緻な筆跡ドローイング */
+.hero-title-crimson {
+  color: var(--color-brand);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hero-brush-curve path.curve-stroke-main {
+  stroke-dasharray: 540;
+  stroke-dashoffset: 540;
+  animation: drawHeroBrush 1.05s 0.12s var(--ease-out-expo) forwards;
+}
+
+.hero-brush-curve path.curve-stroke-sub {
+  stroke-dasharray: 540;
+  stroke-dashoffset: 540;
+  animation: drawHeroBrush 1.15s 0.24s var(--ease-out-expo) forwards;
+}
+
+@keyframes drawHeroBrush {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   4. ハイクラフト・カードディテール（内側ハイライト・コーナーアクセント・滑らかな昇降）
+   ========================================================================== */
+.essential-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--shadow-card);
+  transition: transform 0.28s var(--ease-out-expo),
+              border-color 0.24s ease,
+              box-shadow 0.28s var(--ease-out-expo);
+}
+
+.essential-card-accent::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20px;
+  width: 28px;
+  height: 2.5px;
+  background: var(--color-brand);
+  transition: width 0.32s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .essential-card-hover:hover {
+    background: #FFFFFF;
+    border-color: var(--color-ink);
+    box-shadow: inset 0 1px 0 #FFFFFF, var(--shadow-elevated);
+    transform: translateY(-3px);
+  }
+  .essential-card-hover.essential-card-accent:hover::before {
+    width: 56px;
+  }
+}
+
+/* 学習サイト「サンプル画面（イメージ）」シンプル枠のみ（建築的フレーム精度を向上） */
+.sample-screen-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 7px;
+  box-shadow: 0 16px 36px -12px rgba(18, 19, 22, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sample-screen-frame-bar {
+  height: 34px;
+  padding: 0 14px;
+  background: var(--color-noir);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sample-screen-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sample-screen-dots span {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.sample-screen-dots span:first-child {
+  background: #FF3B47;
+}
+
+.sample-screen-url-pill {
+  width: 120px;
+  height: 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.sample-screen-frame-body {
+  position: relative;
+  flex: 1;
+  margin: 14px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 4px;
+  background-color: #F8F6F1;
+  background-image:
+    linear-gradient(to right, rgba(18, 19, 22, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 22, 0.028) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sample-screen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 3px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 4px 12px rgba(18, 19, 22, 0.05);
+  color: var(--color-ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sample-screen-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+
+/* スクロール出現アニメーション（段階的ディレイ対応） */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.62s var(--ease-out-expo),
+              transform 0.62s var(--ease-out-expo);
+}
+
+.reveal-up.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.06s; }
+.reveal-delay-2 { transition-delay: 0.12s; }
+.reveal-delay-3 { transition-delay: 0.18s; }
+
+/* ==========================================================================
+   5. ボタン・料金テーブル・FAQアコーディオン・フォーム（マイクロインタラクション）
+   ========================================================================== */
+.btn-solid-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+  padding: 13px 26px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--color-brand);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px -4px rgba(200, 30, 40, 0.30);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease,
+              border-color 0.22s ease,
+              transform 0.22s var(--ease-out-expo),
+              box-shadow 0.22s ease;
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.24s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .btn-solid-primary:hover {
+    background-color: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+    transform: translateY(-1.5px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 28px -6px rgba(200, 30, 40, 0.40);
+  }
+  .btn-solid-primary:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.btn-solid-primary:active {
+  transform: translateY(0);
+}
+
+.btn-solid-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.025em;
+  line-height: 1.35;
+  padding: 13px 22px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--color-ink);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .btn-solid-secondary:hover {
+    background-color: var(--color-ink);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+}
+
+.pending-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  background: var(--color-surface-subtle);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 3px;
+  padding: 2px 8px;
+}
+
+body.admin-highlight .pending-note {
+  background: #FFFBEB;
+  border-color: #D97706;
+  color: #92400E;
+}
+
+.req-suggest-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-elevated);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.req-suggest-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.15s ease;
+}
+.req-suggest-item:last-child { border-bottom: none; }
+.req-suggest-item:hover { background: var(--color-brand-soft); }
+
+/* 料金テーブル（横スクロールヒント＆高精細セル組版） */
+.table-scroll-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-card);
+}
+
+.pricing-table {
+  width: 100%;
+  min-width: 630px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+  font-size: 14.5px;
+}
+
+.pricing-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (hover: hover) {
+  .pricing-table tbody tr:hover td {
+    background-color: rgba(243, 240, 232, 0.55);
+  }
+  .pricing-table tbody tr.row-highlight:hover td {
+    background-color: #FCE8EA;
+  }
+}
+
+.pricing-table thead th {
+  background: var(--color-noir);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--color-brand);
+}
+
+/* 料金テーブル内のコース区分クリック行 ＆ 各専用詳細ページへの遷移チップ */
+.pricing-course-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .pricing-course-row:hover td {
+    background-color: #FDF2F3 !important;
+  }
+  .pricing-course-row:hover td:first-child {
+    box-shadow: inset 3.5px 0 0 var(--color-brand);
+  }
+}
+
+.pricing-course-row.is-selected td {
+  background-color: #FDF2F3 !important;
+}
+
+.pricing-course-row.is-selected td:first-child {
+  box-shadow: inset 3.5px 0 0 var(--color-brand);
+}
+
+.route-trigger-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-brand);
+  background: rgba(200, 30, 40, 0.06);
+  border: 1px solid rgba(200, 30, 40, 0.30);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out-expo);
+}
+
+.pricing-course-row:hover .route-trigger-chip,
+.route-trigger-chip:hover {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #FFFFFF;
+}
+
+/* コース専用ページ・他コース切替ナビバー */
+.course-switcher-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.course-switcher-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.course-switcher-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--color-border-strong);
+  background: #FFFFFF;
+  color: var(--color-ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out-expo);
+}
+
+.course-switcher-link:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  transform: translateY(-1px);
+}
+
+.course-switcher-link.is-active {
+  background: var(--color-noir);
+  border-color: var(--color-noir);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(9, 10, 14, 0.25);
+}
+
+.course-switcher-link.is-active .tab-code {
+  color: #FF424E;
+}
+
+/* スマホ向けコース一覧カード（トップページで横スクロール不要でタップ遷移できるUI） */
+.course-portal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  text-decoration: none;
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .course-portal-card:hover {
+    border-color: var(--color-ink);
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-2.5px);
+  }
+  .course-portal-card:hover .portal-arrow {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #FFFFFF;
+    transform: translateX(2px);
+  }
+}
+
+.portal-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(200, 30, 40, 0.32);
+  background: rgba(200, 30, 40, 0.05);
+  color: var(--color-brand);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out-expo);
+}
+
+.route-stage-card {
+  position: relative;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(18, 19, 22, 0.025);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease-out-expo);
+}
+
+.route-stage-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.route-stage-connector {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .route-stage-connector:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    top: 23px;
+    right: -14px;
+    z-index: 5;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid rgba(200, 30, 40, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--color-brand);
+    box-shadow: 0 2px 6px rgba(18, 19, 22, 0.06);
+  }
+}
+
+/* 科目別サブタブ（一般選抜・定期試験コース等の教科切替ピル） */
+.subject-track-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #F4F1E9;
+  border: 1px solid var(--color-border);
+}
+
+.subject-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-strong);
+  background: #FFFFFF;
+  color: var(--color-ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.subject-track-btn:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.subject-track-btn.is-active {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -3px rgba(200, 30, 40, 0.35);
+}
+
+/* 書籍背表紙モチーフの具体教材カード（当塾オリジナル vs 市販指定書を明快に色分け） */
+.book-spine-card {
+  position: relative;
+  min-width: 0;
+  border-radius: 4px;
+  padding: 11px 12px 11px 14px;
+  border: 1px solid var(--color-border);
+  background: #FAF9F5;
+  overflow-wrap: anywhere;
+}
+
+.book-spine-original {
+  background: #FDF4F5;
+  border-color: rgba(200, 30, 40, 0.25);
+  border-left: 3.5px solid var(--color-brand);
+}
+
+.book-spine-commercial {
+  background: #FAF9F5;
+  border-color: var(--color-border);
+  border-left: 3.5px solid var(--color-ink);
+}
+
+.book-tag-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1.5px 7px;
+  border-radius: 2px;
+  line-height: 1.4;
+}
+
+.book-tag-original {
+  background: var(--color-brand);
+  color: #FFFFFF;
+}
+
+.book-tag-commercial {
+  background: var(--color-ink);
+  color: #FFFFFF;
+}
+
+/* 授業 × 自宅学習の2カラム運用ガイドカード（横潰れ防止 min-width: 0 徹底） */
+.hybrid-role-card {
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #F8F6F1;
+  border: 1px solid var(--color-border);
+}
+
+@keyframes routePanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-panel-animate {
+  animation: routePanelFade 0.28s var(--ease-out-expo) forwards;
+}
+
+/* FAQアコーディオン（＋/× アイコン精密回転） */
+details.faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-toggle-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-subtle);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.28s var(--ease-out-expo);
+}
+
+.faq-toggle-icon::before,
+.faq-toggle-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--color-ink);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease, transform 0.28s var(--ease-out-expo);
+}
+
+.faq-toggle-icon::before {
+  width: 10px;
+  height: 1.5px;
+}
+
+.faq-toggle-icon::after {
+  width: 1.5px;
+  height: 10px;
+}
+
+details.faq-card[open] {
+  border-color: var(--color-border-strong);
+  background: #FFFFFF;
+}
+
+details.faq-card[open] .faq-toggle-icon {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  transform: rotate(90deg);
+}
+
+details.faq-card[open] .faq-toggle-icon::before {
+  background: #FFFFFF;
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+}
+
+details.faq-card[open] .faq-toggle-icon::after {
+  background: #FFFFFF;
+}
+
+/* iOSズーム防止のため入力欄フォントは16px固定 */
+.form-input {
+  width: 100%;
+  padding: 12.5px 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-btn);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-input:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(200, 30, 40, 0.12);
+  outline: none;
+}
+
+.form-input.has-error {
+  border-color: var(--color-brand);
+  background: #FFF8F8;
+}
+
+.field-error-msg {
+  color: var(--color-brand);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   6. 漆黒インパクトのフッター（Architectural Noir Footer）
+   ========================================================================== */
+.noir-impact-footer {
+  position: relative;
+  z-index: 20;
+  background: var(--color-noir);
+  color: #F7F6F1;
+  overflow: hidden;
+  border-top: 3px solid var(--color-brand);
+}
+
+.noir-impact-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, 92vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 66, 78, 0.65), transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

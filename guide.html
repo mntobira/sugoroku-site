@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>指導の流れ・募集要項の事前照合・専用学習サイト｜総合型選抜専門塾 すごろく</title>
+  <meta name="description" content="総合型選抜専門塾 すごろくの合格までの4ステップ、志望校別の募集要項・英語外部検定照合ツール、塾生専用学習Webサイト、指導メンバー紹介。" />
+  <link rel="icon" type="image/png" href="./static/sugoroku-logo-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="./static/styles.css" rel="stylesheet" />
+</head>
+<body>
+  
+  <div class="page-bg-sugoroku-layer" aria-hidden="true">
+    <svg id="page-bg-sugoroku-svg" class="page-bg-svg" preserveAspectRatio="none">
+      <path id="crimson-guide-track" fill="none" stroke="#DDD6C8" stroke-width="1.5" stroke-dasharray="5 9" stroke-linecap="round" />
+      <path id="crimson-trail-base" fill="none" stroke="rgba(200, 30, 40, 0.34)" stroke-width="2" stroke-linecap="round" />
+      <path id="crimson-glow-halo" fill="none" stroke="rgba(255, 36, 51, 0.18)" stroke-width="15" stroke-linecap="round" />
+      <path id="crimson-glow-mid" fill="none" stroke="rgba(235, 30, 44, 0.42)" stroke-width="7" stroke-linecap="round" />
+      <path id="crimson-glow-core" fill="none" stroke="#DF1B28" stroke-width="3" stroke-linecap="round" />
+      <g id="crimson-leading-group" transform="translate(-100, -100)">
+        <circle class="crimson-head-pulse" cx="0" cy="0" r="14" />
+        <circle id="crimson-leading-orb" class="crimson-head-orb" cx="0" cy="0" r="5.6" />
+        <circle class="crimson-head-core" cx="0" cy="0" r="2.1" />
+      </g>
+    </svg>
+  </div>
+  
+  <header id="site-header" class="white-accent-header">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[66px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 py-1 group" aria-label="総合型選抜専門塾 すごろく トップページへ">
+        <img
+          src="./static/sugoroku-logo-transparent.png"
+          alt="総合型選抜専門塾 すごろく ロゴ"
+          width="36"
+          height="36"
+          decoding="async"
+          class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 transition-transform duration-300 group-hover:rotate-6"
+        />
+        <div class="flex flex-col justify-center">
+          <span class="text-[9.5px] sm:text-[10.5px] leading-snug font-bold tracking-wider text-[#C81E28]">― ココロが動く、すごろくを ―</span>
+          <span class="font-mincho text-[15.5px] sm:text-[19px] leading-snug font-bold tracking-tight text-[#121316]">総合型選抜専門塾 すごろく</span>
+        </div>
+      </a>
+
+      <nav aria-label="メインナビゲーション" class="hidden lg:flex items-center gap-7 whitespace-nowrap">
+        <a href="./index.html#features-section"  class="header-nav-link ">特徴</a>
+        <a href="./index.html#pricing-section"  class="header-nav-link ">コース・料金</a>
+        <a href="./guide.html" class="header-nav-link is-active">指導の流れ・要項照合</a>
+        <a href="./index.html#faq-section"  class="header-nav-link ">よくある質問</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./index.html#form-section" data-track-cta="header_primary" class="hidden sm:inline-flex btn-solid-primary !min-h-[42px] !py-2.5 !px-5 !text-sm">
+          <span>無料相談を予約する（約1分）</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="メニューを開く"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#121316] bg-white text-[#121316]"
+        >
+          <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="header-crimson-progress" class="header-crimson-progress" aria-hidden="true"></div>
+
+    <nav id="mobile-nav-drawer" aria-label="モバイルメニュー" class="hidden lg:hidden border-t border-[#DDD9CE] bg-white text-[#121316] px-4 py-4 space-y-1 shadow-lg">
+      <a href="./index.html" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">トップページ</a>
+      <a href="./index.html#features-section" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">3つの特徴</a>
+      <a href="./index.html#pricing-section" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">コース・料金一覧（各詳細ページへ）</a>
+      <a href="./guide.html" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">指導の流れ・募集要項照合・専用サイト</a>
+      <a href="./index.html#faq-section" class="mobile-nav-link block py-2.5 px-3 font-bold text-[15px] text-[#121316] rounded-sm active:bg-[#F3F0E8]">よくある質問</a>
+      <div class="pt-2">
+        <a href="./index.html#form-section" data-track-cta="mobile_drawer" class="mobile-nav-link btn-solid-primary w-full">
+          <span>無料相談を予約する（約1分）</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <!-- パンくず ＆ ページタイトル -->
+    <div class="border-b border-[#DDD9CE] bg-white/75 backdrop-blur-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <nav aria-label="パンくずリスト" class="text-caption">
+          <a href="./index.html" class="underline hover:text-[#121316]">トップページ</a>
+          <span class="mx-1.5">/</span>
+          <span class="font-bold text-[#121316]">指導の流れ・募集要項照合・専用サイト</span>
+        </nav>
+        <a href="./index.html" class="text-caption font-bold text-[#C81E28] hover:underline">← トップページへ戻る</a>
+      </div>
+    </div>
+
+    <!-- 1. 合格までの指導の流れ（4ステップ） -->
+    <section id="process-section" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <div class="section-header-meta">
+            <span class="section-index-num tnum">01</span>
+            <span class="section-kicker">指導の流れ</span>
+          </div>
+          <h1 class="jp-heading text-2xl sm:text-4xl mb-3">
+            初回相談から受験本番、そして進学後まで。
+          </h1>
+          <p class="text-[#2D2F36] text-[15px]">
+            受け身で課題をこなすのではなく、生徒自身が描く「マイすごろく」と専任担任の定期伴走で一歩ずつ進みます。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+            <article class="essential-card essential-card-accent essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <div class="flex items-baseline justify-between mb-3 pb-2.5 border-b border-[#DDD9CE]">
+                  <span class="font-mincho text-3xl font-bold text-[#C81E28] leading-none tnum">01</span>
+                  <span class="text-[11.5px] font-bold tracking-wider text-[#545761] tnum">STEP 01</span>
+                </div>
+                <h2 class="jp-subhead text-lg mb-2.5">現在地の診断・募集要項の照合</h2>
+                <p class="text-[14.5px] text-[#2D2F36] mb-4">入塾時の学力・目標ヒアリングと志望校の最新募集要項（出願条件・英語資格の要否）の照合を行い、一人ひとりの「マイすごろく（年間計画）」を描きます。</p>
+              </div>
+              <ul class="pt-3 border-t border-[#DDD9CE] space-y-1 text-caption font-medium text-[#121316]">
+                <li>・入塾時の学力確認・目標ヒアリング</li><li>・総合型（本命）× 英検®・一般併願の戦略設計</li><li>・生徒別の学習ルート（マイすごろく）作成</li>
+              </ul>
+            </article>
+          
+            <article class="essential-card essential-card-accent essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <div class="flex items-baseline justify-between mb-3 pb-2.5 border-b border-[#DDD9CE]">
+                  <span class="font-mincho text-3xl font-bold text-[#C81E28] leading-none tnum">02</span>
+                  <span class="text-[11.5px] font-bold tracking-wider text-[#545761] tnum">STEP 02</span>
+                </div>
+                <h2 class="jp-subhead text-lg mb-2.5">7月までの英検®2級・基礎学力の定着</h2>
+                <p class="text-[14.5px] text-[#2D2F36] mb-4">評定だけでは示しにくい学力を客観的に証明するため、S-CBT（週末受験）も活用して7月までの英検®2級取得と基礎科目の定着を目指します。</p>
+              </div>
+              <ul class="pt-3 border-t border-[#DDD9CE] space-y-1 text-caption font-medium text-[#121316]">
+                <li>・専用サイトのトップ宿題表示で日々の反復</li><li>・予想問題PDF（紙）での長文精読・英作文添削</li><li>・学校の定期試験対策・私大併願科目の基礎固め</li>
+              </ul>
+            </article>
+          
+            <article class="essential-card essential-card-accent essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <div class="flex items-baseline justify-between mb-3 pb-2.5 border-b border-[#DDD9CE]">
+                  <span class="font-mincho text-3xl font-bold text-[#C81E28] leading-none tnum">03</span>
+                  <span class="text-[11.5px] font-bold tracking-wider text-[#545761] tnum">STEP 03</span>
+                </div>
+                <h2 class="jp-subhead text-lg mb-2.5">自己分析・探究活動と出願書類の完成</h2>
+                <p class="text-[14.5px] text-[#2D2F36] mb-4">競技成績やレギュラー経験の有無にかかわらず、日々の工夫や役割を1対1対話で深掘り。オリジナルの総合型教材と生徒別ドライブで志望理由書を磨き上げます。</p>
+              </div>
+              <ul class="pt-3 border-t border-[#DDD9CE] space-y-1 text-caption font-medium text-[#121316]">
+                <li>・完全オリジナル教材による自己分析・学部研究</li><li>・スポーツイベント企画・地域活動等の探究支援</li><li>・複数回の1対1対話添削による出願書類仕上げ</li>
+              </ul>
+            </article>
+          
+            <article class="essential-card essential-card-accent essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <div class="flex items-baseline justify-between mb-3 pb-2.5 border-b border-[#DDD9CE]">
+                  <span class="font-mincho text-3xl font-bold text-[#C81E28] leading-none tnum">04</span>
+                  <span class="text-[11.5px] font-bold tracking-wider text-[#545761] tnum">STEP 04</span>
+                </div>
+                <h2 class="jp-subhead text-lg mb-2.5">小論文・集団面接演習、そして卒業後の縁へ</h2>
+                <p class="text-[14.5px] text-[#2D2F36] mb-4">夏季・冬季の集団講習や高3本番前の集団面接練習で実戦力を鍛えます。合格がゴールではなく、進学後も社会課題や新しい挑戦を語り合える「縁」が続きます。</p>
+              </div>
+              <ul class="pt-3 border-t border-[#DDD9CE] space-y-1 text-caption font-medium text-[#121316]">
+                <li>・小論文・個人面接および高3集団面接練習</li><li>・万一に備える私大一般（英語外部利用＋1〜2科目）対策</li><li>・大学進学後もつながり続けるコミュニティ</li>
+              </ul>
+            </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 志望校の募集要項照合検索 -->
+    <section id="requirements-section" class="py-14 sm:py-20 border-t border-[#DDD9CE] bg-[#EEEBE3]/55">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-7">
+          <div class="section-header-meta">
+            <span class="section-index-num tnum">02</span>
+            <span class="section-kicker">出願条件の事前確認</span>
+          </div>
+          <h2 class="jp-heading text-2xl sm:text-[32px]">
+            受講前に志望校の募集要項を照合し、無駄な対策を防ぎます。
+          </h2>
+          <p class="text-[#2D2F36] mt-2.5 text-[15px]">
+            英語外部検定の要否や必要スコアは大学・方式で異なります。英検®2級が不要な場合や準1級以上が必要な場合は初回相談で率直にお伝えします。
+          </p>
+        </div>
+
+        <div class="max-w-xl relative mb-6">
+          <div class="flex gap-2">
+            <input
+              id="univ-req-input"
+              type="text"
+              autocomplete="off"
+              placeholder="大学名で検索（例：立命館、同志社、早稲田、筑波、順天堂…）"
+              aria-label="大学名で募集要項の確認ポイントを検索"
+              class="form-input"
+            />
+            <button type="button" id="univ-req-clear" class="btn-solid-secondary !px-4 !py-2 !text-sm shrink-0">一覧に戻す</button>
+          </div>
+          <div id="univ-req-suggest" class="req-suggest-list hidden" role="listbox" aria-label="大学候補"></div>
+        </div>
+
+        <div id="univ-req-results" class="grid grid-cols-1 md:grid-cols-3 gap-5" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. 塾生専用 学習Webサイト（サンプル画面イメージ枠のみ）＆ 指導メンバー -->
+    <section id="app-intro-section" class="py-14 sm:py-20 border-t border-[#DDD9CE]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 min-w-0 space-y-3">
+            <div class="section-header-meta">
+              <span class="section-index-num tnum">03</span>
+              <span class="section-kicker">自宅学習サポート</span>
+            </div>
+            <h2 class="jp-heading text-2xl sm:text-3xl">
+              塾生専用の学習Webサイト
+            </h2>
+            <p class="text-[#2D2F36] text-[15px]">
+              毎日の必須単語・リスニング課題が最上部に表示され、英作文・スピーキング録音の提出や実学習時間（放置時間を除外）の記録を一元管理できる塾生専用環境を用意しています。長文精読は書き込みやすい紙プリント（PDF）と使い分けます。
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="sample-screen-frame" role="img" aria-label="学習サイトのサンプル画面（イメージ）掲載枠">
+              <div class="sample-screen-frame-bar" aria-hidden="true">
+                <div class="sample-screen-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="sample-screen-url-pill"></div>
+                <div class="w-8"></div>
+              </div>
+              <div class="sample-screen-frame-body">
+                <span class="sample-screen-badge">サンプル画面（イメージ）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 指導・運営チーム詳細 -->
+        <div id="instructors-section">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-8">
+            <div class="min-w-0">
+              <div class="section-header-meta">
+                <span class="section-index-num tnum">04</span>
+                <span class="section-kicker">指導・運営体制</span>
+              </div>
+              <h2 class="jp-heading text-2xl sm:text-[30px]">伴走する講師・運営メンバー</h2>
+            </div>
+            <p class="text-caption lg:max-w-md lg:text-right">
+              ※2027年2月1日本格開講に向けた先行モニター指導中。合格実績・受講生の声はご本人・保護者様の許諾取得分のみ順次公開します。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            <article class="essential-card essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <span class="text-caption font-bold text-[#C81E28]">代表 ／ 総合型指導・専任担任</span>
+                <h3 class="jp-subhead text-lg mt-0.5 mb-2">小松 大峰 <span class="text-caption font-normal">（立命館大学）</span></h3>
+                <p class="text-[14.5px] text-[#2D2F36]">
+                  準備期間わずか2ヶ月という状況から徹底した自己分析で立命館大学に総合型選抜で合格。「受験の情報格差をなくし、受け身ではなく自ら考え行動する人を育て、卒業後もつながり続ける縁をつくる」ために創業。
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#DDD9CE] flex flex-wrap gap-1.5 text-[11.5px] font-bold text-[#2D2F36]">
+                <span class="px-2 py-0.5 rounded-sm bg-[#F3F0E8] border border-[#DDD9CE]">全体戦略・マイすごろく設計</span>
+                <span class="px-2 py-0.5 rounded-sm bg-[#F3F0E8] border border-[#DDD9CE]">保護者定期面談</span>
+              </div>
+            </article>
+
+            <article class="essential-card essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <span class="text-caption font-bold text-[#121316]">副代表・総合型選抜対策 ／ 広報制作</span>
+                <h3 class="jp-subhead text-lg mt-0.5 mb-2">平松 ・ 西山 ・ 永田</h3>
+                <p class="text-[14.5px] text-[#2D2F36]">
+                  自己分析・オリジナル教材編集・志望理由書の1対1対話添削・小論文・集団面接演習、および専用学習システム連携を担当。スポーツや探究経験を大学のアドミッション・ポリシーと結びつけます。
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#DDD9CE] flex flex-wrap gap-1.5 text-[11.5px] font-bold text-[#2D2F36]">
+                <span class="px-2 py-0.5 rounded-sm bg-[#F3F0E8] border border-[#DDD9CE]">志望理由書・小論文添削</span>
+                <span class="px-2 py-0.5 rounded-sm bg-[#F3F0E8] border border-[#DDD9CE]">個人・集団面接演習</span>
+              </div>
+            </article>
+
+            <article class="essential-card essential-card-hover p-6 flex flex-col justify-between">
+              <div class="min-w-0">
+                <span class="text-caption font-bold text-[#121316]">英検®・一般選抜対策統括チーム</span>
+                <h3 class="jp-subhead text-lg mt-0.5 mb-2">西 ・ 藤沢 ほか</h3>
+                <p class="text-[14.5px] text-[#2D2F36]">
+                  英検®2級3ヶ月（12週間）カリキュラム設計・4技能指導（CEFR適正語彙・英作文添削・S-CBT録音対策）および学校の定期試験・私大一般3科目の個別指導を担当します。
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#DDD9CE] flex flex-wrap gap-1.5 text-[11.5px] font-bold text-[#2D2F36]">
+                <span class="px-2 py-0.5 rounded-sm bg-[#F3F0E8] border border-[#DDD9CE]">英検®2級 4技能・英作文</span>
+                <span class="px-2 py-0.5 rounded-sm bg-[#F3F0E8] border border-[#DDD9CE]">定期考査・私大一般併願</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="noir-impact-footer pt-16 sm:pt-20 pb-28 md:pb-16">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="pb-12 mb-12 border-b border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="min-w-0">
+          <div class="inline-block mb-3">
+            <p class="font-mincho text-lg sm:text-xl font-bold text-[#FF424E] tracking-[0.16em]">
+              ― ココロが動く、すごろくを ―
+            </p>
+            <svg viewBox="0 0 260 16" class="w-56 h-4 -mt-0.5" aria-hidden="true">
+              <path d="M 4 11 C 58 16, 112 4, 172 10 C 206 13, 232 11, 248 7" fill="none" stroke="#FF424E" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="font-mincho text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-tight">
+            総合型選抜専門塾 すごろく
+          </div>
+          <p class="text-sm sm:text-[15px] text-white/75 mt-3 max-w-xl">
+            人と人との「縁」を大切にし、大学合格を通過点として卒業後も一生涯つながり合えるオンライン個別指導塾。
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a href="./index.html#form-section" data-track-cta="footer_impact_cta" class="btn-solid-primary !py-4 !px-8 !text-base">
+            <span>無料相談を予約する（約1分）</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div class="md:col-span-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-white p-1.5 shrink-0">
+              <img src="./static/sugoroku-logo-transparent.png" alt="総合型選抜専門塾 すごろく" width="34" height="34" loading="lazy" decoding="async" class="w-full h-full object-contain" />
+            </div>
+            <div class="text-sm text-white/85 min-w-0">
+              <div class="font-bold text-white">運営概要</div>
+              <div>代表者：小松 大峰 ｜ 拠点：滋賀県草津市</div>
+            </div>
+          </div>
+          <p class="text-[13px] text-white/75 leading-relaxed">
+            受付・開講時間：9:00〜22:00（全国オンライン対応）<br />
+            推奨端末：パソコン（PC）または iPad<br />
+            公式Instagram：<a href="https://www.instagram.com/sugoroku_07/" target="_blank" rel="noopener noreferrer" class="underline text-white hover:text-[#FF424E]">@sugoroku_07</a>
+          </p>
+        </div>
+
+        <div class="md:col-span-4 text-[14px]">
+          <div class="font-bold text-white mb-2.5">コース別 詳細・教材ルート</div>
+          <ul class="space-y-1.5 text-white/80 text-[13px]">
+            <li><a href="./courses/sogogata-12.html" class="underline hover:text-white">総合型選抜・学校推薦型対策（高1・高2）</a></li><li><a href="./courses/sogogata-3.html" class="underline hover:text-white">総合型選抜・学校推薦型対策（高3）</a></li><li><a href="./courses/eiken-2-intensive.html" class="underline hover:text-white">英検®2級 3ヶ月集中講座（全学年）</a></li><li><a href="./courses/ippan-12.html" class="underline hover:text-white">一般選抜・定期試験対策（高1・高2）</a></li><li><a href="./courses/ippan-3.html" class="underline hover:text-white">一般選抜・定期試験対策（高3・私大併願）</a></li>
+            <li class="pt-1"><a href="./guide.html" class="underline text-[#FF8A92] hover:text-white">指導の流れ・募集要項照合・学習サイト →</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 text-[14px] flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-bold text-white mb-2.5">運営者情報・規約・法定表示</div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-white/80 text-[13px]">
+              <li><a href="./legal/operator.html" class="underline hover:text-white">運営者情報</a></li>
+              <li><a href="./legal/tokushoho.html" class="underline hover:text-white">特定商取引法に基づく表記</a></li>
+              <li><a href="./legal/privacy.html" class="underline hover:text-white">プライバシーポリシー</a></li>
+              <li><a href="./legal/terms.html" class="underline hover:text-white">利用規約</a></li>
+              <li><a href="./legal/refund.html" class="underline hover:text-white">解約・返金・振替規定</a></li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="pt-6 space-y-2 text-[13px] text-white/65 leading-relaxed">
+        <p>
+          ※英検®およびS-CBTは、公益財団法人 日本英語検定協会の登録商標または商標です。本サイトの内容は同協会の承認や推奨を受けたものではなく、当塾と同協会とは提携関係にありません。また記載の各大学名は入試制度説明を目的としており、各大学との提携・公認関係を示すものではありません。
+        </p>
+        <p class="text-white/90 font-bold pt-1">© 総合型選抜専門塾 すごろく</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- スマホ下部固定CTAバー -->
+  <div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#090A0E]/96 border-t border-white/15 px-4 py-2.5 shadow-lg">
+    <a href="./index.html#form-section" data-track-cta="mobile_sticky_bottom" class="btn-solid-primary w-full !min-h-[44px] !py-2.5 !text-[15px]">
+      <span>無料相談を予約する（約1分）</span>
+      <span class="btn-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <script id="sugoroku-lp-data" type="application/json">{"universities":[{"id":"ritsumeikan","name":"立命館大学","faculty":"スポーツ健康科学部 ほか","area":"関西・私立","keywords":["立命館","りつめいかん","スポ健","スポーツ健康"],"summary":"方式により英語外部検定の要否・配点が異なります。代表・講師陣の在籍学部としての知見も活かし、小論文・面接重視方式も含めて最新要項を照合します。"},{"id":"doshisha","name":"同志社大学","faculty":"スポーツ健康科学部 ほか","area":"関西・私立","keywords":["同志社","どうししゃ","スポ健"],"summary":"出願枠ごとに評定基準や英語スコア条件が定められています。2級で足りるか準1級相当が必要かを最初に確認します。"},{"id":"waseda","name":"早稲田大学","faculty":"スポーツ科学部","area":"関東・私立","keywords":["早稲田","わせだ","スポ科","スポーツ科学"],"summary":"英語外部検定の提出よりも小論文・活動記録・共通テスト得点が重視される方式は、そちらを優先して設計します。"},{"id":"tsukuba","name":"筑波大学","faculty":"体育専門学群（AC入試等）","area":"関東・国公立","keywords":["筑波","つくば","体育専門","体専","AC入試","国公立"],"summary":"自己推薦書（探究・実践プロセス）の比重が高いため、資格取得が目的化しないよう書類作成との配分を整えます。"},{"id":"juntendo","name":"順天堂大学","faculty":"スポーツ健康科学部","area":"関東・私立","keywords":["順天堂","じゅんてんどう","健康"],"summary":"総合型選抜の各区分および一般併願での英語外部試験利用の対象級・CSEスコア基準を最新要項で確認します。"},{"id":"other-sports","name":"日本体育大・中京大・大阪体育大 ほか","faculty":"体育・スポーツ科学系学部（全国対応）","area":"全国・私立","keywords":["日体大","日本体育","中京","大阪体育","大体大","東海","福岡","鹿屋"],"summary":"小論文・面接型、基礎学力型、英語資格加点型など多様な方式から、第一志望と併願校の無理のないルートを選びます。"}]}</script>
+  <script type="module" src="./static/app.js"></script>
+</body>
+</html>
